@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0 (2026-12-11)
+
+The ready exercises of installation and configuration can be inserted.
+
 ## 0.6.0 (2026-12-11)
 
 Version raised with filter_archlab 0.6.0.
