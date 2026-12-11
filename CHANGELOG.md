@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0 (2026-12-13)
+
+First stable release, in step with filter_archlab 1.0.0 and its 52 ready exercises.
+
 ## 0.8.0 (2026-12-11)
 
 The exercises of finding what is wrong and the project tasks can be inserted.
