@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 (2026-12-11)
+
+The six ready exercises of the processor, interrupts and data transfer can be inserted.
+
 ## 0.2.0 (2026-12-11)
 
 The seven ready exercises of the number tools can be inserted.

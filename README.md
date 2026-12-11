@@ -4,7 +4,7 @@ Inserts ArchLab exercises, shown by [filter_archlab](https://github.com/blagojev
 text edited with TinyMCE. Choose a ready exercise, optionally give it a title, and see it before you insert it. A double
 click on an exercise edits it.
 
-**Status: 0.1.0 alpha.** One ready exercise, shown read only.
+**Status: 0.3.0 alpha.** The ready exercises of the filter: number tools, the processor, interrupts, data transfer and one computer to build (read only).
 
 Needs `filter_archlab`. Moodle 4.5 to 5.3. Put the plugin in `lib/editor/tiny/plugins/archlab`.
 
