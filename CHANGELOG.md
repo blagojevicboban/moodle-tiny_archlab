@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.0 (2026-12-11)
+
+The exercises of finding what is wrong and the project tasks can be inserted.
+
 ## 0.7.0 (2026-12-11)
 
 The ready exercises of installation and configuration can be inserted.
