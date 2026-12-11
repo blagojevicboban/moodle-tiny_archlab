@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0 (2026-12-11)
+
+Version raised with filter_archlab 0.6.0.
+
 ## 0.5.0 (2026-12-11)
 
 The ready exercises of BIOS setup and fault finding can be inserted.
