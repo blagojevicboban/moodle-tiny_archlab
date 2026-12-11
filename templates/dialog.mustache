@@ -1,0 +1,36 @@
+{{!
+    @template tiny_archlab/dialog
+
+    Body of the ArchLab dialog in TinyMCE: ready exercise, title and a preview.
+
+    @copyright  2026 Boban Blagojević
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Context variables required for this template:
+    * presets - id, name, selected
+    * title - title the teacher set, or empty
+
+    Example context (json):
+    {
+        "presets": [{"id": "build-office", "name": "Office computer", "selected": true}],
+        "title": ""
+    }
+}}
+<div class="tiny-archlab-dialog">
+    <div class="alert alert-danger d-none" data-region="error" role="alert"></div>
+    <div class="mb-3">
+        <label for="tiny-archlab-preset">{{#str}}presetlabel, tiny_archlab{{/str}}</label>
+        <select class="custom-select form-select" id="tiny-archlab-preset" data-setting="preset">
+            {{#presets}}
+            <option value="{{id}}" {{#selected}}selected{{/selected}}>{{name}}</option>
+            {{/presets}}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="tiny-archlab-title">{{#str}}titlelabel, tiny_archlab{{/str}}</label>
+        <input type="text" class="form-control" id="tiny-archlab-title" data-setting="title" value="{{title}}"
+            maxlength="200" placeholder="{{#str}}titlehelp, tiny_archlab{{/str}}">
+    </div>
+    <h3 class="h6">{{#str}}previewlabel, tiny_archlab{{/str}}</h3>
+    <div data-region="preview"></div>
+</div>
