@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0 (2026-12-11)
+
+The ready exercises of BIOS setup and fault finding can be inserted.
+
 ## 0.4.0 (2026-12-11)
 
 The ready exercises of computer assembly and cabling can be inserted.
