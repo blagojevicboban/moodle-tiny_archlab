@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0 (2026-12-11)
+
+The ready exercises of computer assembly and cabling can be inserted.
+
 ## 0.3.0 (2026-12-11)
 
 The six ready exercises of the processor, interrupts and data transfer can be inserted.

@@ -25,11 +25,11 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component    = 'tiny_archlab';
-$plugin->version      = 2026121102;
+$plugin->version      = 2026121103;
 $plugin->requires     = 2024100700; // Moodle 4.5.
 $plugin->supported    = [405, 503];
 $plugin->maturity     = MATURITY_ALPHA;
-$plugin->release      = '0.3.0';
-$plugin->dependencies = ['filter_archlab' => 2026121102];
+$plugin->release      = '0.4.0';
+$plugin->dependencies = ['filter_archlab' => 2026121103];
 $plugin->source       = 'https://github.com/blagojevicboban/moodle-tiny_archlab';
 $plugin->tracker      = 'https://github.com/blagojevicboban/moodle-tiny_archlab/issues';
