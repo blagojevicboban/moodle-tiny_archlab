@@ -1,5 +1,7 @@
 # ArchLab button for TinyMCE (tiny_archlab)
 
+**Website:** [ArchLab on CodeLab Edu](https://codelabedu.com/computer-architecture-os-moodle) · [playground](https://codelabedu.com/play-archlab) · [free question packs](https://codelabedu.com/packs)
+
 Inserts ArchLab exercises, shown by [filter_archlab](https://github.com/blagojevicboban/moodle-filter_archlab), into any
 text edited with TinyMCE. Choose a ready exercise, optionally give it a title, and see it before you insert it. A double
 click on an exercise edits it.
