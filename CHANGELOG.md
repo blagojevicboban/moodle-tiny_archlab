@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 (2026-12-28)
+
+- Grouped all 52 built-in exercises by module (`<optgroup>`) in the TinyMCE dialog.
+- Lazy-loaded the dialog (`ui-lazy.js`, `embed-lazy.js`) from `commands.js`, reducing global `first.js` footprint.
+- Added Behat test coverage for opening the TinyMCE ArchLab dialog.
+
 ## 1.0.0 (2026-12-13)
 
 First stable release, in step with filter_archlab 1.0.0 and its 52 ready exercises.

@@ -14,9 +14,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * The ArchLab dialog in TinyMCE: choose a ready exercise, set a title, see it, insert or change it.
+ * The ArchLab dialog in TinyMCE: choose a ready exercise grouped by module, set a title, see it, insert or change it.
  *
- * @module     tiny_archlab/ui
+ * @module     tiny_archlab/ui-lazy
  * @copyright  2026 Boban Blagojević
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -26,12 +26,35 @@ import ModalEvents from 'core/modal_events';
 import Templates from 'core/templates';
 import Notification from 'core/notification';
 import {getString, getStrings} from 'core/str';
-import {init as renderEmbeds} from 'filter_archlab/viewer';
-import {PRESETS, presetStringKey} from 'filter_archlab/presets';
+import {init as renderEmbeds} from 'filter_archlab/viewer-lazy';
+import {PRESETS, presetStringKey} from 'filter_archlab/presets-lazy';
 import {component} from './common';
-import {buildEmbedHtml, readSettings} from './embed';
+import {buildEmbedHtml, readSettings} from './embed-lazy';
 
 const KEYS = ['dialogtitle', 'insert', 'update', 'placeholder', 'error_invalid', 'previewfailed'];
+
+/**
+ * Group presets by module preserving preset order.
+ *
+ * @param {string[]} names localized preset names
+ * @param {Map<string, string>} moduleLabels localized module labels
+ * @param {Object|null} existing currently edited embed settings
+ * @returns {Array<{label: string, presets: Array<{id: string, name: string, selected: boolean}>}>}
+ */
+const buildGroups = (names, moduleLabels, existing) => {
+    const map = new Map();
+    PRESETS.forEach((p, i) => {
+        if (!map.has(p.module)) {
+            map.set(p.module, {label: moduleLabels.get(p.module) || p.module, presets: []});
+        }
+        map.get(p.module).presets.push({
+            id: p.preset,
+            name: names[i],
+            selected: !!existing && p.preset === existing.preset,
+        });
+    });
+    return [...map.values()];
+};
 
 /**
  * Open the dialog.
@@ -52,9 +75,14 @@ const openDialog = async(editor, existingNode) => {
         Notification.alert(strings.dialogtitle, await getString('error_invalid', component));
         return;
     }
-    const names = await getStrings(PRESETS.map((p) => ({key: presetStringKey(p.preset), component: 'filter_archlab'})));
+    const modules = [...new Set(PRESETS.map((p) => p.module))];
+    const [names, modNames] = await Promise.all([
+        getStrings(PRESETS.map((p) => ({key: presetStringKey(p.preset), component: 'filter_archlab'}))),
+        getStrings(modules.map((m) => ({key: `module_${m}`, component: 'filter_archlab'}))),
+    ]);
+    const moduleLabels = new Map(modules.map((m, i) => [m, modNames[i]]));
     const body = await Templates.render('tiny_archlab/dialog', {
-        presets: PRESETS.map((p, i) => ({id: p.preset, name: names[i], selected: !!existing && p.preset === existing.preset})),
+        groups: buildGroups(names, moduleLabels, existing),
         title: existing ? existing.title : '',
     });
     const modal = await ModalSaveCancel.create({title: strings.dialogtitle, body, large: true, removeOnClose: true});

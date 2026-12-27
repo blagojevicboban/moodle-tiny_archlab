@@ -16,13 +16,13 @@
 /**
  * Pure builder and reader of the embed markup of tiny_archlab, tested in Node.
  *
- * @module     tiny_archlab/embed
+ * @module     tiny_archlab/embed-lazy
  * @copyright  2026 Boban Blagojević
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import {parseConfig, validate} from 'filter_archlab/schema';
-import {presetById} from 'filter_archlab/presets';
+import {parseConfig, validate} from 'filter_archlab/schema-lazy';
+import {presetById} from 'filter_archlab/presets-lazy';
 
 /**
  * Escape a string for an HTML attribute value or text node.

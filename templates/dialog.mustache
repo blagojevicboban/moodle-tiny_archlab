@@ -17,18 +17,23 @@
 {{!
     @template tiny_archlab/dialog
 
-    Body of the ArchLab dialog in TinyMCE: ready exercise, title and a preview.
+    Body of the ArchLab dialog in TinyMCE: ready exercise grouped by module, title and a preview.
 
     @copyright  2026 Boban Blagojević
     @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 
     Context variables required for this template:
-    * presets - id, name, selected
+    * groups - label, presets (id, name, selected)
     * title - title the teacher set, or empty
 
     Example context (json):
     {
-        "presets": [{"id": "build-office", "name": "Office computer", "selected": true}],
+        "groups": [
+            {
+                "label": "Computer assembly",
+                "presets": [{"id": "build-office", "name": "Office computer", "selected": true}]
+            }
+        ],
         "title": ""
     }
 }}
@@ -37,9 +42,13 @@
     <div class="mb-3">
         <label for="tiny-archlab-preset">{{#str}}presetlabel, tiny_archlab{{/str}}</label>
         <select class="custom-select form-select" id="tiny-archlab-preset" data-setting="preset">
-            {{#presets}}
-            <option value="{{id}}" {{#selected}}selected{{/selected}}>{{name}}</option>
-            {{/presets}}
+            {{#groups}}
+            <optgroup label="{{label}}">
+                {{#presets}}
+                <option value="{{id}}" {{#selected}}selected{{/selected}}>{{name}}</option>
+                {{/presets}}
+            </optgroup>
+            {{/groups}}
         </select>
     </div>
     <div class="mb-3">

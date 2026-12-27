@@ -23,8 +23,11 @@
  */
 
 import {getStrings} from 'core/str';
+import Notification from 'core/notification';
 import {component, buttonName, menuItemName, icon, iconSvg} from './common';
-import {open} from './ui';
+
+const open = (editor, existingNode = null) =>
+    import('tiny_archlab/ui-lazy').then((mod) => mod.open(editor, existingNode)).catch(Notification.exception);
 
 /**
  * The ArchLab exercise element that contains a node, if any.

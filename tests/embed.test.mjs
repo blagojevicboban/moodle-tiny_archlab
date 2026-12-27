@@ -21,7 +21,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildEmbedHtml, readSettings, escapeHtml} from '../amd/src/embed.js';
+import {buildEmbedHtml, readSettings, escapeHtml} from '../amd/src/embed-lazy.js';
 
 const unescape = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
     .replace(/&amp;/g, '&');
