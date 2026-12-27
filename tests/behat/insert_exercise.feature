@@ -1,4 +1,4 @@
-@editor @editor_tiny @tiny_archlab @javascript
+@editor @editor_tiny @tiny @tiny_archlab @javascript
 Feature: Insert an ArchLab exercise using TinyMCE
   In order to add interactive computer systems exercises to course pages
   As a teacher
